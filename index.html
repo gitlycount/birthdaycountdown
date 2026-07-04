@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Birthday Countdown</title>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+
+<body>
+
+  <!-- 🌌 STAR BACKGROUND -->
+  <div id="stars"></div>
+
+  <!-- 🎈 LEFT BALLOONS -->
+  <div class="balloons left"></div>
+
+  <!-- 🎈 RIGHT BALLOONS -->
+  <div class="balloons right"></div>
+
+  <!-- 🎆 FIREWORKS CANVAS -->
+  <canvas id="fireworks"></canvas>
+
+  <!-- MAIN CONTENT -->
+  <div class="container">
+
+    <h1 id="title">Countdown to Birthday 🎂</h1>
+
+    <div id="countdown">
+      <div class="box"><span id="days">0</span><p>Days</p></div>
+      <div class="box"><span id="hours">0</span><p>Hours</p></div>
+      <div class="box"><span id="minutes">0</span><p>Minutes</p></div>
+      <div class="box"><span id="seconds">0</span><p>Seconds</p></div>
+    </div>
+
+    <!-- 🎉 BIRTHDAY MESSAGE -->
+    <div id="message" class="hidden"></div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

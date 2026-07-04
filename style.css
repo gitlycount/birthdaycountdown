@@ -1,0 +1,157 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #1e1e2f, #3a3a6a);
+  color: white;
+  overflow: hidden;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* ================= STAR BACKGROUND ================= */
+#stars {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: 0;
+}
+
+/* ⭐ STAR (FIXED: real star shape, not dots) */
+.star {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  opacity: 0.85;
+
+  background: white;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.8);
+
+  clip-path: polygon(
+    50% 0%,
+    61% 35%,
+    98% 35%,
+    68% 57%,
+    79% 91%,
+    50% 70%,
+    21% 91%,
+    32% 57%,
+    2% 35%,
+    39% 35%
+  );
+
+  animation: twinkle 2.5s infinite ease-in-out;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.3;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.4);
+  }
+}
+
+/* ================= CONTAINER ================= */
+.container {
+  text-align: center;
+  z-index: 5;
+  position: relative;
+}
+
+/* ================= COUNTDOWN ================= */
+#countdown {
+  display: flex;
+  gap: 15px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.box {
+  background: rgba(255,255,255,0.12);
+  padding: 18px;
+  border-radius: 14px;
+  min-width: 80px;
+  backdrop-filter: blur(5px);
+}
+
+.box span {
+  font-size: 2rem;
+  display: block;
+}
+
+/* ================= MESSAGE ================= */
+.hidden {
+  display: none;
+}
+
+#message {
+  font-size: 2rem;
+  margin-top: 20px;
+  line-height: 1.7;
+}
+
+/* ================= BALLOONS ================= */
+.balloons {
+  position: fixed;
+  top: 0;
+  width: 120px;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.balloons.left {
+  left: 0;
+}
+
+.balloons.right {
+  right: 0;
+}
+
+/* 🎈 IMPORTANT: NO vertical animation anymore */
+.balloon {
+  position: absolute;
+  will-change: transform;
+  font-size: 60px;
+}
+
+/* balloon string */
+.balloon::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 2px;
+  height: 40px;
+  background: rgba(255,255,255,0.4);
+}
+
+/* ================= FIREWORKS ================= */
+canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1;
+}
+
+/* ================= TITLE ================= */
+#title {
+  font-size: 3rem;
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    text-shadow: 0 0 10px #fff;
+    transform: scale(1);
+  }
+  to {
+    text-shadow: 0 0 25px #ffd700;
+    transform: scale(1.05);
+  }
+}
